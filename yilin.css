@@ -54,12 +54,12 @@ h1 span {
 }
 
 .contents h2 {
-  text-align: center;
-  color: #59436f;
-  margin: 0 0 15px;
-  font-size: 22px;
+  margin: 12px 0 20px;
+  color: #76638f;
+  font-size: clamp(1.8rem, 5vw, 2.8rem);
+  line-height: 1.2;
+  text-align: left;
 }
-
 .contents ul {
   list-style: none;
   padding: 0;
