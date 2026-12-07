@@ -1,36 +1,90 @@
+* {
+  box-sizing: border-box;
+}
 
 html {
   scroll-behavior: smooth;
 }
 
+body {
+  margin: 0;
+  color: #373247;
+  background: #f5f0fa;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+main {
+  width: min(850px, 84%);
+  margin: 0 auto;
+}
+
+/* 首页介绍 */
+
+.intro {
+  padding: 60px 0 10px;
+}
+
+h1 {
+  margin: 20px 0;
+  color: #76638f;
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+
+h1 span {
+  color: inherit;
+}
+
+.intro-text {
+  max-width: 560px;
+  font-size: 1.1rem;
+  margin-bottom: 5px;
+}
+
+/* 目录 */
+
 .contents {
   background-color: #f5f0fa;
   border: 1px solid #b9a0d0;
   border-radius: 12px;
-  padding: 25px;
-  margin: 30px 0;
+  padding: 18px;
+  margin: 10px 0 24px;
 }
 
 .contents h2 {
   text-align: center;
   color: #59436f;
+  margin: 0 0 15px;
+  font-size: 22px;
 }
 
 .contents ul {
   list-style: none;
   padding: 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: 10px;
+}
+
+.contents li {
+  margin: 0;
+  padding: 0;
 }
 
 .contents a {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background-color: #e5d8f2;
   color: #59436f;
   border: 1px solid #b9a0d0;
   border-radius: 8px;
-  padding: 15px;
+  height: 42px;
+  padding: 8px;
+  font-size: 15px;
   text-align: center;
   text-decoration: none;
   transition: 0.3s;
@@ -40,43 +94,16 @@ html {
   background-color: #9575b5;
   color: white;
 }
-* {
-  box-sizing: border-box;
+
+/* 隐藏空白按钮 */
+
+.contents a:empty,
+.contents li:empty {
+  display: none;
 }
-html {
-  scroll-behavior: smooth;
-}
-body {
-  margin: 0;
-  color: #373247;
-  background: #f5f0fa;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.7;
-}
-main {
-  width: min(850px, 84%);
-  margin: 0 auto;
-}
-/* 首页大标题区域 */
-.intro {
-  padding: 72px 0;
-}
-h1 {
-  margin: 20px 0;
-  color: #76638f;
-  font-size: clamp(3.5rem, 10vw, 7rem);
-  line-height: 0.95;
-  letter-spacing: -0.06em;
-}
-/* 让 MY 和 PORTFOLIO 使用相同颜色 */
-h1 span {
-  color: inherit;
-}
-.intro-text {
-  max-width: 560px;
-  font-size: 1.1rem;
-}
-/* 各内容区域采用相同的间距和内边距 */
+
+/* 正文区域 */
+
 .content-section {
   margin: 0 0 24px;
   padding: 40px;
@@ -84,59 +111,80 @@ h1 span {
   border: 1px solid #ddd3e8;
   border-radius: 18px;
 }
+
 .section-label {
   color: #76638f;
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   font-weight: bold;
 }
+
 .content-section h2 {
   margin: 12px 0 20px;
   color: #76638f;
   font-size: clamp(1.8rem, 5vw, 2.8rem);
   line-height: 1.2;
 }
+
 .content-section > p:not(.section-label) {
   max-width: 650px;
   color: #625b6c;
 }
+
 .work-section {
   background: #f0eaf7;
 }
+
 .text-card {
   display: flex;
   gap: 22px;
   padding: 20px 0;
   border-top: 1px solid #ddd3e8;
 }
+
 .text-card span {
   color: #76638f;
   font-size: 0.9rem;
 }
+
 .text-card h3 {
   margin: 0 0 4px;
   color: #51456b;
 }
+
 .text-card p {
   margin: 0;
   color: #625b6c;
 }
+
 .contact-section {
   background: #f0eaf7;
 }
-/* 新增 REFLECTION 板块样式，和整体风格统一，白色底色，和about保持一致 */
+
 .content-section:last-of-type {
   background: #ffffff;
 }
 
- (max-width: 600px) {
+/* 手机端适配 */
+
+@media (max-width: 600px) {
   main {
     width: 88%;
   }
+
   .intro {
-    padding: 56px 0;
+    padding: 40px 0 10px;
   }
+
   .content-section {
     padding: 28px 24px;
+  }
+
+  .contents {
+    padding: 12px;
+  }
+
+  .contents ul {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
